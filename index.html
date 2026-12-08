@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abonnements Pro en Mobile Money</title>
+<meta name="claude:search" content="Landing page d'un revendeur indépendant d'abonnements numériques en Afrique : Canva Pro, CapCut Pro, ChatGPT, Gemini, Netflix et packs, prix tout compris en FCFA payables par lien Mobile Money, commande par WhatsApp. Le visiteur choisit son besoin, compare mois et année, prend un pack, lit la FAQ, les mentions légales et les CGV. Page toute blanche, accents turquoise et bleu océan, animations douces, boutons orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE grand frère qui s'y connaît : naturel, concret, parle du résultat avant l'outil
+   IDEA une vitrine blanche et nette, accents turquoise océan, tout bouge en douceur
+   PICTURE sur fond blanc, un téléphone qui flotte et montre une commande WhatsApp payée et activée, bulles qui apparaissent une à une
+   COLOUR tout blanc, turquoise #14b8c4 et océan #0b5f7a en accents, orange action #ff8a3d avec texte noir
+   TYPE Plus Jakarta Sans 800 pour titres et prix, Inter pour le texte
+   LAYOUT mobile d'abord : titre, téléphone, boutons ; puis besoins, offres, packs, étapes, garantie, FAQ, légal */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0d1417;--mute:#3d5560;--card:#ffffff;--soft:#ffffff;--line:#d3ecf0;--turq:#14b8c4;--sea:#0b5f7a;--deep:#063a4f;--cta:#ff8a3d;--cta2:#ff7420}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,54px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:64ch}
+a{color:var(--sea)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.soft{background:#fff;border-top:1px solid var(--line)}
+.intro{color:var(--mute);font-size:18px;margin-bottom:28px}
+.bar{background:#fff;color:var(--sea);border-bottom:1px solid var(--line);font-size:14px;font-weight:500;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo span{color:var(--turq)}
+header nav{display:flex;gap:18px}
+header nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+header nav a:hover{color:var(--sea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--cta);color:#111;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 0 #c95a17;transition:transform .15s,box-shadow .15s;text-align:center}
+.btn:hover{background:var(--cta2);transform:translateY(-2px);box-shadow:0 8px 0 #c95a17}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #c95a17}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--sea)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px;box-shadow:0 4px 0 #c95a17}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--turq);outline-offset:3px}
+.hero{position:relative;overflow:hidden;background:#fff}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero .lead{font-size:19px;color:var(--mute);margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.pills li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.pills li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--turq);margin-right:8px;vertical-align:1px}
+.act{font-size:14px;color:var(--mute)}
+.act b{color:var(--sea)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes stamp{0%{opacity:0;transform:rotate(6deg) scale(.6)}70%{opacity:1;transform:rotate(6deg) scale(1.08)}100%{opacity:1;transform:rotate(6deg) scale(1)}}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+.hero h1{animation:up .7s ease-out both}
+.hero .lead{animation:up .7s .12s ease-out both}
+.hero .cta{animation:up .7s .24s ease-out both}
+.hero .pills{animation:up .7s .36s ease-out both}
+.phone{animation:float 6s 1s ease-in-out infinite}
+.msg{animation:pop .45s ease-out both}
+.msg:nth-of-type(2){animation-delay:.5s}.msg:nth-of-type(3){animation-delay:1.3s}.msg:nth-of-type(4){animation-delay:2.1s}.msg:nth-of-type(5){animation-delay:2.9s}
+.badge{animation:stamp .6s 3.4s ease-out both}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--cta);z-index:-1;animation:ring 2.2s ease-out infinite}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease-out,transform .6s ease-out}
+.js .rv.in{opacity:1;transform:none}
+.js .card.rv.in:hover{transform:translateY(-4px)}
+.phone{justify-self:center;width:min(310px,100%);background:#0d1417;border-radius:36px;padding:12px;box-shadow:0 30px 60px -20px rgba(6,58,79,.45);position:relative}
+.screen{background:#e9f8fa;border-radius:26px;padding:16px 12px 20px;min-height:420px;display:flex;flex-direction:column;gap:10px;color:#0d1417}
+.screen .top{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #cfe9ee}
+.screen .av{width:34px;height:34px;border-radius:50%;background:var(--turq);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+.screen .top b{font-size:14px;display:block}
+.screen .top small{font-size:12px;color:#3d5560}
+.msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.msg.me{align-self:flex-end;background:#c8f1f4;border-bottom-right-radius:4px}
+.msg.them{border-bottom-left-radius:4px}
+.msg b{font-weight:700}
+.msg time{display:block;text-align:right;font-size:11px;color:#3d5560;margin-top:2px}
+.badge{position:absolute;right:-18px;top:46%;background:var(--cta);color:#111;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif;padding:10px 14px;border-radius:14px;transform:rotate(6deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.35);font-size:15px;line-height:1.2;text-align:center}
+.badge small{display:block;font:500 12px Inter,sans-serif}
+.cap{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+.change{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.change div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.change s{color:var(--mute);text-decoration-color:var(--cta2);text-decoration-thickness:2px;display:block;font-size:15px;margin-bottom:8px}
+.change b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;line-height:1.25;color:var(--sea)}
+.need{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.need button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.need button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -24px rgba(6,58,79,.5);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card[hidden]{display:none}
+.card .hd{display:flex;align-items:center;gap:12px}
+.mono{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;color:#fff;font-size:18px;flex:none;background:linear-gradient(135deg,var(--turq),#0b5f7a)}
+.card .kind{font-size:14px;color:var(--mute)}
+.promise{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:18px;line-height:1.3}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding-left:24px;position:relative;margin-bottom:6px}
+.card li::before{content:"";position:absolute;left:2px;top:8px;width:12px;height:7px;border-left:2.5px solid var(--turq);border-bottom:2.5px solid var(--turq);transform:rotate(-45deg)}
+.vs{font-size:14px;background:var(--soft);border-radius:10px;padding:8px 12px;color:var(--mute)}
+.dur{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;align-self:flex-start}
+.dur button{font:700 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.dur button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.15);color:var(--sea)}
+.price{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:38px;line-height:1;white-space:nowrap;color:var(--ink)}
+.price small{font-size:16px;font-weight:700;color:var(--mute)}
+.per{font-size:14px;color:var(--sea);font-weight:700;min-height:22px}
+.card .btn{margin-top:auto}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.pack{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px;position:relative}
+.pack.star{border-color:var(--turq);background:linear-gradient(180deg,color-mix(in srgb,var(--turq) 12%,var(--card)),var(--card))}
+.flag{align-self:flex-start;background:var(--deep);color:#e9f8fa;font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px}
+.pack ul{margin:0;padding-left:20px}
+.was{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--cta2);text-decoration-thickness:2px;white-space:nowrap}
+.save{color:var(--sea);font-weight:700}
+.pack .btn{margin-top:auto}
+.bonus{margin-top:28px;background:#fff;border:2px solid var(--turq);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}
+.bonus h3{font-size:24px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;margin-top:20px}
+.steps div{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--turq);color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;margin-bottom:12px}
+.steps h3{margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+.guar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.guar svg{width:96px;height:106px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--sea)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:10px 0 0;color:var(--mute)}
+.final{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.final h2{color:var(--sea)}
+.final p{margin:12px auto 0;color:var(--mute)}
+.final .cta{justify-content:center}
+.legal details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.legal summary{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;cursor:pointer}
+.legal h4{margin:18px 0 6px;font-size:16px}
+.legal p,.legal li{font-size:15px;color:var(--mute)}
+.blank{background:color-mix(in srgb,var(--cta) 22%,transparent);color:var(--ink);border-radius:4px;padding:0 4px;font-weight:500}
+footer{background:#fff;color:var(--mute);border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--sea)}
+footer p{max-width:70ch;margin:0}
+.fab{isolation:isolate;position:fixed;right:16px;bottom:16px;z-index:20;border-radius:999px;width:58px;height:58px;padding:0;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+.fab svg{width:28px;height:28px}
+@media(max-width:900px){header nav{display:none}.hero .wrap{grid-template-columns:minmax(0,1fr)}.change,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.packs{grid-template-columns:minmax(0,1fr)}.bonus{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.change,.steps,.guar{grid-template-columns:minmax(0,1fr)}.badge{right:-6px}.hd-cta{display:none}.cta .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">Prix tout compris · Paiement par lien Mobile Money · Activation sous 24 h</div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Ta <span>Boutique</span> Pro</a>
+  <nav aria-label="Navigation"><a href="#offres">Offres</a><a href="#packs">Packs</a><a href="#etapes">Comment ça marche</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm wa hd-cta" data-offre="un abonnement" href="#">Commander</a>
+</div></header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Crée, vends et gagne du temps avec les outils des pros.</h1>
+      <p class="lead">Canva Pro, CapCut Pro, ChatGPT, Gemini et Netflix, payés en Mobile Money. Pas de carte bancaire, pas de dollars : tu commandes sur WhatsApp et ton accès est activé sous 24 h.</p>
+      <div class="cta">
+        <a class="btn" href="#offres">Voir les offres</a>
+        <a class="btn ghost wa" data-offre="un conseil pour choisir mon abonnement" href="#">Me faire conseiller</a>
+      </div>
+      <ul class="pills"><li>Dès 3 000 F</li><li>Prix tout compris</li><li>Activation sous 24 h</li></ul>
+    </div>
+    <div>
+      <div class="phone" id="phone" aria-label="Exemple de commande sur WhatsApp">
+        <div class="screen">
+          <div class="top"><span class="av">TB</span><div><b>Ta Boutique Pro</b><small>en ligne</small></div></div>
+          <div class="msg me">Bonjour, je veux CapCut Pro pour 1 an.<time>10:02</time></div>
+          <div class="msg them">Avec plaisir. Voici ton lien de paiement Mobile Money : <b>21 000 F tout compris</b>.<time>10:03</time></div>
+          <div class="msg me">C'est payé.<time>10:07</time></div>
+          <div class="msg them">Ton accès <b>CapCut Pro</b> est activé. Bon montage !<time>14:40</time></div>
+        </div>
+        <div class="badge">Activé<small>sous 24 h</small></div>
+      </div>
+      <p class="cap">Exemple de commande</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Ce qui change pour toi</h2>
+    <p class="intro">Tu ne paies pas un logiciel. Tu paies le temps et l'argent que tu ne perds plus.</p>
+    <div class="change">
+      <div><s>Payer un graphiste à chaque affiche</s><b>Ton flyer pro en 5 minutes avec Canva Pro</b></div>
+      <div><s>Payer un monteur à chaque vidéo</s><b>Tes reels montés en 15 minutes avec CapCut Pro</b></div>
+      <div><s>Une heure pour écrire un post</s><b>Tes textes de vente en 30 secondes avec ChatGPT</b></div>
+      <div><s>Bloqué faute de carte Visa</s><b>Tout payé en Mobile Money</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="offres">
+  <div class="wrap">
+    <h2>Choisis ton outil</h2>
+    <p class="intro">Dis-nous ce que tu veux faire, on te montre l'outil qu'il te faut.</p>
+    <div class="need" role="group" aria-label="Ton besoin">
+      <button type="button" data-f="tout" aria-pressed="true">Tout voir</button>
+      <button type="button" data-f="visuels" aria-pressed="false">Créer des visuels</button>
+      <button type="button" data-f="videos" aria-pressed="false">Monter des vidéos</button>
+      <button type="button" data-f="ia" aria-pressed="false">Écrire et chercher avec l'IA</button>
+      <button type="button" data-f="films" aria-pressed="false">Films et séries</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="packs">
+  <div class="wrap">
+    <h2>Les packs : plus d'outils, moins cher</h2>
+    <p class="intro">Ensemble, ces outils font le travail d'un graphiste, d'un monteur et d'un assistant. Et tu paies moins qu'à l'unité.</p>
+    <div class="packs" id="packlist"></div>
+    <div class="bonus">
+      <h3>Offerte avec chaque Pack Créateur</h3>
+      <p style="margin:0"><b>Mini-formation CapCut</b> : un reel qui accroche en 15 minutes, même en partant de zéro.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="etapes">
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <div class="steps">
+      <div><h3>Tu choisis</h3><p>Un outil ou un pack, au mois ou à l'année.</p></div>
+      <div><h3>Tu écris sur WhatsApp</h3><p>Le bouton ouvre la discussion avec ton message déjà prêt.</p></div>
+      <div><h3>Tu paies en Mobile Money</h3><p>Lien de paiement sécurisé. Le prix affiché est le prix payé.</p></div>
+      <div><h3>Tu reçois ton accès</h3><p>Sous 24 h après confirmation du paiement, 48 à 72 h pour Gemini.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft faq" id="faq">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Je n'ai pas de carte bancaire, c'est possible ?</summary><p>Oui, c'est justement pour ça qu'on existe. Tout se paie en Mobile Money, via un lien de paiement sécurisé.</p></details>
+    <details><summary>Il y a des frais en plus ?</summary><p>Non. Le prix affiché est le prix que tu paies, frais de paiement Mobile Money compris.</p></details>
+    <details><summary>En combien de temps je reçois mon accès ?</summary><p>Sous 24 h après confirmation de ton paiement. Pour Gemini, compte 48 à 72 h.</p></details>
+    <details><summary>Mois ou année, je prends quoi ?</summary><p>Si tu utilises l'outil chaque semaine, l'année revient beaucoup moins cher par mois. Pour tester d'abord, commence par un mois.</p></details>
+    <details><summary>Je suis débutant, je vais m'en sortir ?</summary><p>Oui. Les packs Créateur incluent une mini-formation CapCut et tu peux poser tes questions sur WhatsApp.</p></details>
+    <details><summary>Vous êtes partenaires officiels de ces marques ?</summary><p>Non. Nous sommes un revendeur indépendant qui t'aide à accéder à ces services en FCFA et en Mobile Money.</p></details>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Ton prochain contenu peut sortir dès demain.</h2>
+    <p>Écris-nous sur WhatsApp, dis-nous ce que tu veux faire, on s'occupe du reste.</p>
+    <div class="cta"><a class="btn wa" data-offre="un abonnement, pouvez-vous me conseiller" href="#">J'écris sur WhatsApp</a></div>
+    <p style="font-size:14px"><span class="numtxt" style="white-space:nowrap"></span></p>
+  </div>
+</section>
+
+<section class="band legal" id="legal">
+  <div class="wrap">
+    <details id="mentions"><summary>Mentions légales</summary>
+      <h4>Éditeur du site</h4>
+      <p>Nom ou raison sociale : <span class="blank">Le Coin à Cadeaux</span><br>Adresse : <span class="blank">Douala, Cameroun<br>E-mail : lecoinacadeaux.ad@gmail.com</span></p>
+      <h4>Hébergement</h4>
+      <p>Hébergeur : <span class="blank">Vercel</span></p>
+      <h4>Marques</h4>
+      <p>Canva, CapCut, ChatGPT, Gemini et Netflix sont des marques de leurs propriétaires respectifs. Nous sommes un revendeur indépendant, sans lien ni partenariat avec ces sociétés. Les noms sont cités uniquement pour désigner les services proposés.</p>
+      <h4>Données personnelles</h4>
+      <p>Nous utilisons ton nom, ton numéro et ton e-mail uniquement pour traiter ta commande, activer ton accès et assurer le suivi. Ces données ne sont ni vendues ni cédées. Tu peux demander leur consultation, leur correction ou leur suppression sur WhatsApp ou par e-mail, conformément à la réglementation camerounaise applicable.</p>
+    </details>
+    <details id="cgv"><summary>Conditions générales de vente</summary>
+      <h4>1. Objet</h4>
+      <p>Les présentes conditions régissent la vente d'abonnements à des services numériques par <span class="blank">Le Coin à Cadeaux - Store</span> (le vendeur) à toute personne qui passe commande (le client).</p>
+      <h4>2. Offres et prix</h4>
+      <p>Les offres, durées et prix sont ceux affichés sur cette page au jour de la commande. Les prix sont en francs CFA (FCFA).</p>
+      <h4>3. Commande</h4>
+      <p>La commande se passe sur WhatsApp. Elle est ferme une fois le paiement confirmé par le vendeur.</p>
+      <h4>4. Paiement</h4>
+      <p>Le paiement se fait via le lien de paiement mobile envoyé par le vendeur. Aucun accès n'est activé avant la confirmation du paiement.</p>
+      <h4>5. Activation</h4>
+      <p>L'accès est activé sous 24 h après la confirmation du paiement, et sous 48 à 72 h pour Gemini, pendant les heures d'ouverture (<span class="blank">9h - 17h / De lundi à samedi</span>). En cas de retard, le client est prévenu sur WhatsApp.</p>
+      <h4>6. Durée</h4>
+      <p>L'abonnement court à partir de l'activation, pour la durée achetée (1 mois ou 1 an). Il n'est pas reconduit automatiquement : le client renouvelle s'il le souhaite.</p>
+      <h4>7. Remboursement</h4>
+      <p>Un service numérique activé ne peut pas être remboursé. Si le vendeur ne peut pas activer l'accès ou le remplacer, il rembourse le client du montant payé, ou d'une partie au prorata de la durée restante.</p>
+      <h4>8. Responsabilité</h4>
+      <p>Le vendeur est un revendeur indépendant. Les fonctions des services peuvent évoluer selon les décisions de leurs éditeurs. La responsabilité du vendeur se limite au montant payé par le client.</p>
+    </details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p>Revendeur indépendant d'abonnements numériques · Paiement Mobile Money · Prix en FCFA, tout compris.</p>
+  <p><a href="#mentions" data-open="mentions">Mentions légales</a> · <a href="#cgv" data-open="cgv">CGV</a></p>
+</div></footer>
+
+<a class="btn fab wa" data-offre="un abonnement" href="#" aria-label="Commander sur WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.2 1.4Z"/></svg></a>
+
+<script>
+{
+  // À MODIFIER : numéro WhatsApp en chiffres avec l'indicatif (ex. 2376XXXXXXXX), et le même numéro tel qu'il s'affiche.
+  const WA_NUM = "237696152502";
+  const NUM_AFFICHE = "";
+  const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g, " ");
+  // [nom, ce que c'est, initiales, filtre, promesse, avantages, comparaison, prix mois, prix an]
+  const offres = [
+    ["Canva Pro","Design et visuels","Cv","visuels","Ton flyer pro en 5 minutes, sans graphiste.",["Tous les modèles et éléments Pro","Arrière-plan supprimé en 1 clic","Ton visuel adapté à tous les formats"],"Au lieu de payer un graphiste à chaque affiche.",3000,9000],
+    ["CapCut Pro","Montage vidéo","Cp","videos","Des reels qui accrochent, montés en 15 minutes.",["Effets et transitions Pro","Sous-titres automatiques et voix IA","Export HD sans filigrane"],"Au lieu de payer un monteur à chaque vidéo.",4500,21000],
+    ["ChatGPT Plus","Assistant IA","Ai","ia","Tes textes de vente écrits en 30 secondes.",["Légendes, scripts vidéo et pubs","Réponses clients et relances","Analyse de documents, 24h/24"],"Moins de 200 F par jour pour un assistant 24h/24.",5500,52000],
+    ["Gemini Pro","IA de Google","G","ia","Chercher, écrire et créer des images au même endroit.",["Modèles Gemini avancés","Recherche approfondie avec sources","Génération d'images"],"L'année entière pour le prix de 3 mois.",7500,21000],
+    ["Netflix","Films et séries","N","films","Tes films et séries, sans carte bancaire.",["Tout le catalogue","Renouvelable chaque mois","Payé en Mobile Money"],"Pas de carte Visa, pas de dollars.",3500,null]
+  ];
+  // [nom, durée, contenu, prix séparé, prix pack, phrase, vedette, filtre]
+  const packs = [
+    ["Pack Créateur","1 mois",["Canva Pro","CapCut Pro","Mini-formation CapCut offerte"],7500,7000,"Tes visuels et tes vidéos pour tout le mois.",false],
+    ["Pack Créateur","1 an",["Canva Pro, 12 mois","CapCut Pro, 12 mois","Mini-formation CapCut offerte"],30000,27000,"Tu paies une fois, tu crées toute l'année : 2 250 F par mois.",true],
+    ["Combo IA","1 mois",["ChatGPT Plus","Gemini Pro"],13000,11500,"Les deux meilleures IA pour écrire, chercher et créer. Activation sous 48 à 72 h.",false]
+  ];
+  const wa = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>';
+  const link = offre => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Bonjour, je veux ${offre}. Comment je paie en Mobile Money ?`)}`;
+  const grid = document.getElementById("grid");
+  grid.innerHTML = offres.map(([nom, kind, ini, f, prom, av, vs, m, a], i) => `
+    <article class="card" data-f="${f}" data-i="${i}">
+      <div class="hd"><span class="mono">${ini}</span><div><h3>${nom}</h3><span class="kind">${kind}</span></div></div>
+      <p class="promise">${prom}</p>
+      <ul>${av.map(x => `<li>${x}</li>`).join("")}</ul>
+      <div class="vs">${vs}</div>
+      ${a ? `<div class="dur" role="group" aria-label="Durée"><button type="button" data-d="m" aria-pressed="false">1 mois</button><button type="button" data-d="a" aria-pressed="true">1 an</button></div>` : `<div class="dur"><button type="button" aria-pressed="true" disabled>1 mois</button></div>`}
+      <div class="price"></div><div class="per"></div>
+      <div class="act">Activation sous <b>${nom === "Gemini Pro" ? "48 à 72 h" : "24 h"}</b></div>
+      <a class="btn" target="_blank" rel="noopener" href="#">${wa}Je veux ${nom}</a>
+    </article>`).join("");
+  function setCard(card, d) {
+    const [nom, , , , , , , m, a] = offres[card.dataset.i];
+    const annual = d === "a" && a;
+    const p = annual ? a : m;
+    card.querySelector(".price").innerHTML = `${fmt(p)} F <small>/ ${annual ? "an" : "mois"}</small>`;
+    card.querySelector(".per").textContent = annual ? `Soit ${fmt(Math.round(a / 12))} F par mois, tout compris` : "Tout compris";
+    card.querySelector(".btn").href = link(`${nom} ${annual ? "1 an" : "1 mois"} (${fmt(p)} F tout compris)`);
+    for (const b of card.querySelectorAll(".dur button[data-d]")) b.setAttribute("aria-pressed", b.dataset.d === d);
+  }
+  for (const c of grid.querySelectorAll(".card")) {
+    setCard(c, offres[c.dataset.i][8] ? "a" : "m");
+    for (const b of c.querySelectorAll(".dur button[data-d]")) b.addEventListener("click", () => setCard(c, b.dataset.d));
+  }
+  const needs = document.querySelectorAll(".need button");
+  for (const b of needs) b.addEventListener("click", () => {
+    for (const x of needs) x.setAttribute("aria-pressed", x === b);
+    for (const c of grid.querySelectorAll(".card")) c.hidden = b.dataset.f !== "tout" && c.dataset.f !== b.dataset.f;
+  });
+  document.getElementById("packlist").innerHTML = packs.map(([nom, dur, items, sep, p, txt, star]) => `
+    <div class="pack${star ? " star" : ""}">
+      ${star ? '<span class="flag">Le plus rentable</span>' : ""}
+      <h3>${nom}, ${dur}</h3>
+      <ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>
+      <div><span class="was">${fmt(sep)} F séparément</span></div>
+      <div class="price">${fmt(p)} F</div>
+      <div class="save">Tu économises ${fmt(sep - p)} F</div>
+      <p style="color:var(--mute);margin:0">${txt}</p>
+      <a class="btn" target="_blank" rel="noopener" href="${link(`le ${nom} ${dur} (${fmt(p)} F tout compris)`)}">${wa}Je prends ce pack</a>
+    </div>`).join("");
+  for (const a of document.querySelectorAll("a.wa")) { a.href = link(a.dataset.offre); a.target = "_blank"; a.rel = "noopener"; }
+  for (const s of document.querySelectorAll(".numtxt")) s.textContent = NUM_AFFICHE;
+  for (const a of document.querySelectorAll("[data-open]")) a.addEventListener("click", () => { document.getElementById(a.dataset.open).open = true; });
+  // Apparition douce des blocs au défilement (transform + opacity, sans bibliothèque)
+  const items = document.querySelectorAll(".change>div,.card,.pack,.bonus,.steps>div,.faq details,.final .wrap");
+  for (const el of items) el.classList.add("rv");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }, { rootMargin: "0px 0px -8% 0px" });
+    for (const el of items) io.observe(el);
+  } else for (const el of items) el.classList.add("in");
+}
+</script>
+</body>
+</html>
